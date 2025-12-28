@@ -1,0 +1,196 @@
+<html>
+<head>
+    <title>Valorant Initiators</title>
+
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+            --text-color: #000000;
+            --accent: #1a6c73;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --accent: #1a6c73;
+            --card-shadow: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .toggle-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .top-section {
+            text-align: center;
+            padding-top: 80px;
+            font-size:32px;
+        }
+
+        .card-section {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            padding: 100px;             
+            box-sizing: border-box;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 100px;                 
+        }
+
+        .card {
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background-color: var(--card-bg);
+            border: 4px solid var(--accent);
+            box-shadow: 0 6px 14px var(--card-shadow);
+            border-radius: 12px;
+            padding: 20px;
+
+            aspect-ratio: 1 / 1;        
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top:35px;
+            align-items: center;
+
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .card.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 80vw;
+    height: 80vh;
+
+    z-index: 999;
+    border-radius: 24;
+    padding: 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+        }
+        .card h3 {
+            margin: 0 0 10px;
+        }
+        .card-points {
+            margin-top: 16px;
+            padding-left: 10px;
+}
+
+.card-points li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.card.expanded h3 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.card.expanded li {
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+.card.expanded p {
+    font-size: 1.3rem;
+}
+    </style>
+</head>
+<body>
+
+    <div class="toggle-container">
+        <label>
+            <input type="checkbox" id="themeToggle"> Dark mode
+        </label>
+    </div>
+    <div class="top-section">
+        <div>
+            <h1>
+                Valorant
+            </h1>
+            <p>
+                List of Initiators
+            </p>
+        </div>
+    </div>
+
+    <div class="card-section">
+        <div class="card" onclick="toggleExpand(this)"><h3>Sova</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Reveals enemy locations</li>
+                    <li>Helps team spot rotations</li>
+                    <li>Provides post-plant utility</li>
+                </ul>
+            </p></div>
+        <div class="card" onclick="toggleExpand(this)"><h3>Breach</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Flashes and stuns through walls</li>
+                    <li>Clears angles</li>
+                    <li>Perfect for aggressive pushes</li>
+            </p></div>
+        <div class="card" onclick="toggleExpand(this)"><h3>Kay-O</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Suppresses enemy abilities</li>
+                    <li>Flashes enemies</li>
+                    <li>Clears corners</li>
+            </p></div>
+        <div class="card" onclick="toggleExpand(this)"><h3>Skye</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Heals teammates</li>
+                    <li>Sends flashes and stuns</li>
+                    <li>Reveals enemy locations</li>
+            </p></div>
+        <div class="card" onclick="toggleExpand(this)"><h3>Gekko</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Reusable abilities</li>
+                    <li>Helps plant and defuse safely</li>
+                    <li>Crowd control tools</li>
+            </p></div>
+        <div class="card" onclick="toggleExpand(this)"><h3>Fade</h3>
+            <p>
+                <ul class="card-points">
+                    <li>Tracks and reveals enemies</li>
+                    <li>Gathers info</li>
+                    <li>Clears corners</li>
+            </p></div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById("themeToggle");
+
+        toggle.addEventListener("change", () => {
+            document.body.classList.toggle("dark");
+        });
+        function toggleExpand(card) {
+    card.classList.toggle("expanded");
+}
+    </script>
+
+</body>
+</html>
